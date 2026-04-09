@@ -1,0 +1,1 @@
+<?php /**PATH /var/www/html/resources/views/layouts/customizer.blade.php ENDPATH**/ ?>

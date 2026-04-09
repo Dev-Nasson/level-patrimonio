@@ -1,0 +1,21 @@
+[
+	{
+		"id": "1",
+		"customer_name": "Mary Cousar",
+		"email": "marycousar@velzon.com",
+		"date": "06 Apr, 2021",
+		"phone": "580-464-4694",
+		"status":"Active"
+	},
+	{
+		"id": "2",
+		"customer_name": "Nasson Kambala",
+		"email": "nasson@hotmail.com",
+		"date": "15 Feb, 2021",
+		"phone": "863-577-5537",
+		"status":"Active"
+	}
+
+
+
+]

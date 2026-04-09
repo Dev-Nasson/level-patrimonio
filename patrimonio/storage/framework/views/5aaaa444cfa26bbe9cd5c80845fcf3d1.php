@@ -1,0 +1,1 @@
+<?php /**PATH C:\laragon\www\patrimonio\resources\views/layouts/customizer.blade.php ENDPATH**/ ?>
