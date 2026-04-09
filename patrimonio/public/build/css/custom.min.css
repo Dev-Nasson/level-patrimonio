@@ -1,0 +1,763 @@
+/* .verde{
+background-color:#54cc58;
+padding:5px;
+border-radius:10px;
+}
+
+.vermelha{
+  background-color:rgb(216, 103, 103);
+  padding:5px;
+border-radius:10px;
+
+} */
+
+.barra_cadastro{
+  width: 100%;
+  height: 75px;
+  position: fixed;
+  background-color: #fff;
+  z-index:999;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px;
+  /* Box shadow no topo */
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+.alerta-pai{
+    display: none;
+}
+
+.alerta_notificacao{
+    width:100%;
+    height:100%;
+    position: fixed;
+    background: rgba(0, 0, 0, 0.15);
+    z-index:1000;
+    left:0;
+    top:0;
+    /* Centralização */
+    display: flex;
+    align-items: center;      /* vertical */
+    justify-content: center;  /* horizontal */
+}
+
+
+.spinner{
+    width: 40px;
+    height: 40px;
+    border: 4px solid #fff;
+    border-top: 4px solid #e26565;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+/* ✅ Cards iguais à imagem */
+.stats-cards .stat-card{
+  width: 230px;
+  min-height: 55px;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* padding-left: 10px; */
+  padding:9px;
+}
+
+.stats-cards .stat-top{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: .95;
+}
+
+.stats-cards .stat-icon{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.stats-cards .stat-title{
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.stats-cards .stat-value{
+  margin-top: 8px;
+  font-size:16px;
+  font-weight:600;
+  line-height: 1;
+  letter-spacing: .3px;
+}
+
+.stats-cards .stat-sub{
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: .9;
+}
+
+/* Cores/gradientes */
+.stat-orange{ background: linear-gradient(90deg,#F39A2E,#F2B35D); }
+.stat-teal  { background: linear-gradient(90deg,#5C8F8B,#7AA9A4); }
+.stat-blue  { background: linear-gradient(90deg,#4B7BFF,#6A8DFF); }
+
+/* Responsivo */
+@media (max-width: 991px){
+  .stats-cards .stat-card{ width: 100%; }
+}
+
+
+/* Cards do Inventários */
+
+/* ✅ Mesmo padrão para todos (suave + profissional) */
+.kpi-card{
+  width: 260px;
+  min-height: 92px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, .10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+/* Cabeçalho com ícone + título */
+.kpi-head{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kpi-icon{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* Texto */
+.kpi-title{
+  font-size: 14px;
+  font-weight: 600;
+  opacity: .95;
+}
+
+.kpi-value{
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ✅ Paleta suave */
+.kpi-indigo{ background: linear-gradient(135deg, #55657E 0%, #6F819B 100%); }
+.kpi-cyan  { background: linear-gradient(135deg, #2E7D7A 0%, #4AA39D 100%); }
+.kpi-violet{ background: linear-gradient(135deg, #6B5CA5 0%, #8B7AD6 100%); }
+.kpi-rose  { background: linear-gradient(135deg, #A84D63 0%, #C96B7C 100%); }
+
+/* Hover suave */
+.kpi-card:hover{
+  transform: translateY(-1px);
+  transition: .2s ease;
+}
+
+/* Responsivo */
+@media (max-width: 991px){
+  .kpi-card{ width: 100%; }
+}
+
+
+
+
+/* Racionalização */
+
+
+/* ✅ Só afeta a página da Racionalização */
+.raci-cards .raci-card{
+  width: 230px;
+  /* min-height: 110px; */
+  /* padding: 18px 20px; */
+  border-radius: 12px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, .10);
+  border: 1px solid rgba(255,255,255,.22);
+  padding:10px;
+}
+
+/* brilho suave (igual à imagem) */
+.raci-cards .raci-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 58%);
+  pointer-events:none;
+}
+
+/* topo */
+.raci-top{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+  z-index:1;
+}
+
+.raci-icon{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.18);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+
+.raci-title{
+  font-size: 16px;
+  font-weight: 500;
+  opacity: .95;
+}
+
+/* valor */
+.raci-value{
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  position:relative;
+  z-index:1;
+  margin-left:10px;
+}
+
+/* ✅ fundos (bem próximos da imagem) */
+.raci-orange{ background: linear-gradient(90deg, #F2A13A 0%, #F2C07B 100%); }
+.raci-teal  { background: linear-gradient(90deg, #5F8F8A 0%, #7AA9A4 100%); }
+.raci-red   { background: linear-gradient(90deg, #E25C4F 0%, #EF7B74 100%); }
+
+/* hover leve */
+.raci-cards .raci-card:hover{
+  transform: translateY(-1px);
+  transition: .2s ease;
+}
+
+/* responsivo */
+@media (max-width: 991px){
+  .raci-cards .raci-card{ width: 100%; }
+}
+
+
+/* Cards Rentablização */
+
+
+/* Container */
+.rent-cards {
+    align-items: stretch;
+}
+
+/* Card Base */
+.rent-card {
+    min-width: 260px;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    padding:10px;
+}
+
+.rent-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* Top (Icon + Title) */
+.rent-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+/* Icon */
+/* .rent-card-icon {
+    font-size: 18px;
+    opacity: 0.9;
+} */
+
+/* Ícone com fundo circular */
+.rent-card-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    font-size: 18px;
+}
+
+/* Value */
+.rent-card-value {
+    font-size:18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* 🔶 Orange Gradient */
+.rent-card-orange {
+    background: linear-gradient(135deg, #f6a94d, #f07c2e);
+}
+
+/* 🔷 Teal Gradient */
+.rent-card-teal {
+    background: linear-gradient(135deg, #6bb4a6, #3e8e86);
+}
+
+/* 🔵 Blue/ROI Gradient */
+.rent-card-red {
+    background: linear-gradient(135deg, #6b8df2, #4f6edb);
+}
+
+/* Responsivo */
+@media (max-width: 992px) {
+    .rent-cards {
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .rent-card {
+        width: 100%;
+    }
+}
+
+
+/* Código do Programas  */
+
+/* Container do card */
+.kpi-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff; /* Fundo branco */
+    padding: 16px 22px;
+    border-radius: 14px;
+    min-width: 230px;
+    border: 1px solid #f1f3f5; /* Borda muito suave */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03); /* Sombra leve */
+    transition: 0.3s ease;
+}
+
+.kpi-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Ícone */
+.kpi-left {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff; /* Ícone branco */
+}
+
+/* Fundos sólidos iguais ao da imagem */
+.bg-primary-light  { background: #0d6efd; }
+.bg-warning-light  { background: #f59e0b; }
+.bg-info-light     { background: #2563eb; }
+.bg-success-light  { background: #16a34a; }
+.bg-danger-light   { background: #dc2626; }
+
+/* Garantir que o ícone fique branco */
+.kpi-left i {
+    color: #fff !important;
+}
+
+/* Texto */
+.kpi-label {
+    font-size: 13px;
+    color: #8c98a4; /* Cinza mais suave */
+    font-weight: 500;
+}
+
+.kpi-number {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #2c3e50; /* Cor principal escura elegante */
+}
+
+
+/* Estilo de Historico  */
+
+/* Container */
+.kpi-container {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* Card base */
+.kpi-card-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 220px;
+    padding:10px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+    border-left: 6px solid;
+}
+
+.kpi-card-modern:hover {
+    transform: translateY(-5px);
+}
+
+/* Icon */
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: rgba(0,0,0,0.05);
+}
+
+/* Text */
+.kpi-info span {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.kpi-info h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 4px 0 0;
+    color: #2f3e5c;
+}
+
+/* Color Themes */
+.kpi-card-modern.blue {
+    border-color: #4f7df3;
+}
+.kpi-card-modern.blue .kpi-icon {
+    color: #4f7df3;
+}
+
+.kpi-card-modern.green {
+    border-color: #2fb380;
+}
+.kpi-card-modern.green .kpi-icon {
+    color: #2fb380;
+}
+
+.kpi-card-modern.red {
+    border-color: #e45858;
+}
+.kpi-card-modern.red .kpi-icon {
+    color: #e45858;
+}
+
+.kpi-card-modern.purple {
+    border-color: #8b6bd6;
+}
+.kpi-card-modern.purple .kpi-icon {
+    color: #8b6bd6;
+}
+
+/* Fim Historico */
+
+
+/* Estatítica da taxa de Amortização */
+
+/* ====== MORT CARD (SOFT) ====== */
+.mort-card {
+  border-radius: 18px;
+  padding: 18px 18px;
+  min-height: 120px;
+
+  /* efeito suave */
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.mort-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
+}
+
+.mort-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mort-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px; /* mais suave, menos “círculo” */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.06);
+}
+
+.mort-icon i {
+  font-size: 20px;
+}
+
+.mort-title {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: rgba(15, 23, 42, 0.78);
+}
+
+.mort-value {
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: .3px;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+/* ====== cores suaves (diferentes das existentes) ====== */
+/* 1) azul gelo */
+.mort-soft-sky {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.95), rgba(240, 249, 255, 0.80));
+}
+.mort-soft-sky .mort-icon i { color: #0ea5e9; }
+
+/* 2) lavanda */
+.mort-soft-lavender {
+  background: linear-gradient(135deg, rgba(243, 232, 255, 0.95), rgba(250, 245, 255, 0.82));
+}
+.mort-soft-lavender .mort-icon i { color: #a855f7; }
+
+/* 3) pêssego */
+.mort-soft-peach {
+  background: linear-gradient(135deg, rgba(255, 237, 213, 0.96), rgba(255, 247, 237, 0.82));
+}
+.mort-soft-peach .mort-icon i { color: #f97316; }
+
+/* 4) menta */
+.mort-soft-mint {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.95), rgba(236, 253, 245, 0.82));
+}
+.mort-soft-mint .mort-icon i { color: #10b981; }
+
+/* ✅ garante legibilidade no modal */
+#modalEstatisticas .mort-title,
+#modalEstatisticas .mort-value {
+  color: rgba(15, 23, 42, 0.92) !important;
+}
+
+/* Fim  Amotização */
+
+
+/* =========================
+   AMORTIZAÇÃO (SIDEBAR)
+========================= */
+.amort-card {
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    background: rgba(255, 255, 255, .86);
+}
+
+.amort-hero {
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(93, 124, 255, .12), rgba(46, 213, 115, .10));
+    border: 1px solid rgba(93, 124, 255, .10);
+}
+
+.amort-hero .amort-title {
+    font-weight: 800;
+    color: #1f2c3e;
+    margin: 0;
+}
+
+.amort-hero .amort-sub {
+    color: #6c757d;
+    font-weight: 600;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.amort-percent {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    color: #1f2c3e;
+}
+
+.amort-progress {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .06);
+    overflow: hidden;
+}
+
+.amort-progress .bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #5d7cff, #2ed573);
+}
+
+.amort-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(0, 0, 0, .08);
+}
+
+.amort-row:last-child {
+    border-bottom: 0;
+}
+
+.amort-row .lbl {
+    color: #6c757d;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.amort-row .val {
+    font-weight: 800;
+    color: #1f2c3e;
+    font-size: 13px;
+}
+
+/* =========================
+   DOCUMENTAÇÃO (LISTA BONITA)
+========================= */
+.doc-list {
+    display: grid;
+    gap: 10px;
+    position: relative;
+}
+
+.doc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    background: rgba(255, 255, 255, .92);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    width:80%;
+}
+
+.doc-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(31, 44, 62, .10);
+    background: rgba(93, 124, 255, .06);
+}
+
+.doc-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(93, 124, 255, .12);
+    color: #5d7cff;
+    font-size: 20px;
+    flex: 0 0 auto;
+}
+
+.doc-main {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.doc-name {
+    font-weight: 800;
+    color: #1f2c3e;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doc-sub {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 700;
+}
+
+.doc-pill {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .05);
+    font-weight: 800;
+    font-size: 11px;
+    color: #34495e;
+}
+
+.doc-actions {
+    flex: 0 0 auto;
+}
+
+.doc-open {
+    border-radius: 10px;
+    font-weight: 800;
+}
