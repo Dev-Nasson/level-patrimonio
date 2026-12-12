@@ -1,0 +1,17 @@
+@php
+    $dadosEspecificosPayload = old('dados_especificos', $dadosEspecificos ?? []);
+@endphp
+
+<div class="card mb-4 shadow-sm d-none" id="cardDadosEspecificos">
+    <div class="card-header fw-bold" id="cardDadosEspecificosTitulo">Dados adicionais do Activo</div>
+
+    <div class="card-body">
+        <div class="alert alert-info py-2 px-3 mb-3 d-none" id="dadosEspecificosResumo"></div>
+        <div class="row g-3" id="dadosEspecificosFields"></div>
+    </div>
+</div>
+
+<script type="application/json" id="ativo-form-config">{!! json_encode([
+    'perfis' => \App\Support\AtivoProfile::frontendProfiles(),
+    'dadosEspecificos' => $dadosEspecificosPayload,
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>

@@ -1,0 +1,8 @@
+*
+!docker/
+!docker/php/
+!docker/php/Dockerfile
+!docker/php/entrypoint.sh
+!patrimonio/
+!patrimonio/composer.json
+!patrimonio/composer.lock

@@ -1,0 +1,195 @@
+@extends('layouts.app')
+@section('title')
+    @lang('translation.two-column')
+@endsection
+@section('content')
+@section('title')
+    @lang('translation.list-js')
+@endsection
+
+@section('css')
+    <link href="{{ URL::asset('build/libs/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet" type="text/css" />
+@endsection
+
+@section('content')
+    @component('components.breadcrumb')
+        @slot('li_1')
+            Listar
+        @endslot
+        @slot('title')
+            Funções e Inventário
+        @endslot
+    @endcomponent
+
+    <div class="row">
+
+        @include('pages.funcao.funcao')
+        {{-- @include('pages.marcasmodelos.modelo') --}}
+
+    </div>
+
+
+    {{-- Modal Função --}}
+    <div class="modal fade" id="showModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header bg-light p-3">
+                    <h5 class="modal-title" id="exampleModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal"></button>
+                </div>
+
+
+                <form class="tablelist-form" id="funcaoForm" autocomplete="off">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3" id="modal-id" style="display: none;">
+                            <label for="id-field" class="form-label">ID</label>
+                            <input type="text" id="id-field" class="form-control" placeholder="ID" readonly />
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div>
+                                    <label for="name-field" class="form-label">Nome da Função</label>
+                                    <input type="text" id="name-field" class="form-control" required />
+                                    <div class="invalid-feedback">Insere o nome da função.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div>
+                                    <label for="status-field" class="form-label">Status</label>
+                                    <select class="form-control" id="status-field" required>
+                                        <option value="">Selecione o status</option>
+                                        <option value="Active">Activo</option>
+                                        <option value="Block">Inativo</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-2">
+
+                                <div>
+                                    <label for="descricao-field" row="6" class="form-label">Descrição</label>
+                                    <input type="text" id="descricao-field" class="form-control" placeholder="Opcional" />
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <div class="hstack gap-2 justify-content-end">
+
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+
+                            <button type="button" class="btn btn-success" id="add-btn" data-mode="add">
+                                Adicionar
+                            </button>
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Modal Modelos --}}
+    <div class="modal fade" id="showModalmodelo" tabindex="-1" aria-labelledby="exampleModalLabelModelo"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header bg-light p-3">
+                    <h5 class="modal-title" id="exampleModalLabelModelo"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="close-modal-modelo"></button>
+                </div>
+
+                {{-- <form class="tablelist-form" autocomplete="off"> --}}
+                <form class="tablelist-form" id="ModeloForm" autocomplete="off">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3" id="modal-id" style="display: none;">
+                            <label for="id-field-modelo" class="form-label">ID</label>
+                            <input type="text" id="id_modelo" class="form-control" placeholder="ID" readonly />
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-12">
+
+                                <div>
+                                    <label for="customername-field-modelo" class="form-label">Nome</label>
+                                    <input type="text" id="customername-field-modelo" class="form-control" placeholder="" required />
+                                    <div class="invalid-feedback">Insere a subcategoria .</div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6 mt-2">
+                                <label for="">Marcas</label>
+                                <select name="marca_id" class="form-select" required>
+                                    <option value="">Selecione a marca</option>
+                                    <option value="60">Marca</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6  mt-2">
+
+                                <div>
+                                    <label for="status-field-modelo" class="form-label">Status</label>
+
+                                    <select class="form-control" data-trigger name="status-field-modelo" id="status-field-modelo" required>
+                                        <option value="">Status</option>
+                                        <option value="Active">Activo</option>
+                                        <option value="Block">Inativo</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="hstack gap-2 justify-content-end">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-success" id="add-modelo-btn" data-mode="add">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    @include('pages.includes.modals.delete')
+@endsection
+
+@endsection
+
+@section('script')
+<script src="{{ URL::asset('build/libs/prismjs/prism.js') }}"></script>
+<script src="{{ URL::asset('build/libs/list.js/list.min.js') }}"></script>
+<script src="{{ URL::asset('build/libs/list.pagination.js/list.pagination.min.js') }}"></script>
+<!-- listjs init -->
+{{-- <script src="{{ URL::asset('build/js/pages/listjs.init.js') }}"></script> --}}
+<script src="{{ URL::asset('build/js/patrimonio/funcao/funcao.js') }}"></script>
+{{-- <script src="{{ URL::asset('build/js/patrimonio/marca/marca.js') }}"></script> --}}
+<script src="{{ URL::asset('build/libs/sweetalert2/sweetalert2.min.js') }}"></script>
+<script src="{{ URL::asset('build/js/app.js') }}"></script>
+@endsection
